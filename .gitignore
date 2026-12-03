@@ -5,6 +5,9 @@ core/android/bin/frida-server-17.25.2-android-x86_64
 # Private user data & runtime state
 onyx_pool_vault.json
 onyx_mail_settings.json
+onyx_proxy_settings.json
+onyx_run_config.json
+onyx_pool_config.json
 onyx_job_history.json
 onyx_last_seen_update.json
 *.log
