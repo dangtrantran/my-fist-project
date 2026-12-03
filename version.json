@@ -1,0 +1,23 @@
+{
+  "name": "Cày Kon MiraiMind",
+  "author": "Đăngđz",
+  "version": "1.0.0",
+  "repo": "https://github.com/dangtrantran/my-fist-project",
+  "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
+  "changelog": [
+    "Chạy offline 100% trên máy (local_miraimind_rpc), không phụ thuộc server ngoài.",
+    "Cố định chế độ chat cơ bản miễn phí (chat_basic) cho mọi loại acc, không trừ kẹo khi nuôi chat.",
+    "Bộ đếm mục tiêu tính theo kon thực nhận (1/2 giá mua) và không ép ô Số Kon theo link.",
+    "Nút rà soát nhanh Kho Acc sẵn có đủ kẹo & chưa mua hết -> Mua trước rồi mới tạo Acc mới.",
+    "Tự động tối ưu & phục hồi giả lập LDPlayer (30 FPS, tắt tiếng, tắt animation) khi treo/crash.",
+    "Giao diện 2 cột hiện đại + Tab Job Đã Làm Theo Char ID + Tự động lưu acc khi đóng tool + Auto-Update GitHub."
+  ],
+  "files": [
+    "onyx_bot_chat_ui.py",
+    "onyx_album_pipeline.py",
+    "local_miraimind_rpc.py",
+    "version.json",
+    "README.md",
+    "Onyx_Bot_Chat.bat"
+  ]
+}

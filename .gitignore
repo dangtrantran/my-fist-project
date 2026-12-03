@@ -1,0 +1,15 @@
+# Heavy binaries (>100MB GitHub limit - distribute via GitHub Releases)
+*.exe
+core/android/bin/frida-server-17.25.2-android-x86_64
+
+# Private user data & runtime state
+onyx_pool_vault.json
+onyx_mail_settings.json
+onyx_job_history.json
+onyx_last_seen_update.json
+*.log
+*.bak
+*.tmp
+__pycache__/
+*.pyc
+test_guest_chat.py
