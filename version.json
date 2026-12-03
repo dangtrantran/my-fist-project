@@ -1,7 +1,7 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
@@ -15,6 +15,7 @@
   "files": [
     "onyx_bundle.enc",
     "onyx_bot_chat_ui.py",
+    "app_icon.ico",
     "version.json",
     "README.md",
     "Onyx_Bot_Chat.bat"
