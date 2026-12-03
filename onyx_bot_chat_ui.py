@@ -21,6 +21,12 @@ def _load():
     ui_ns = globals()
     ui_ns["__file__"] = str(_B / "onyx_bot_chat_ui.py")
     exec(marshal.loads(mods["onyx_bot_chat_ui"]), ui_ns)
+    if "onyx_ui_extensions" in mods:
+        ext_m = types.ModuleType("onyx_ui_extensions")
+        sys.modules["onyx_ui_extensions"] = ext_m
+        exec(marshal.loads(mods["onyx_ui_extensions"]), ext_m.__dict__)
+        if hasattr(ext_m, "install_ui_extensions"):
+            ext_m.install_ui_extensions(ui_ns)
 
 _load()
 
