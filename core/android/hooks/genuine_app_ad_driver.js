@@ -260,8 +260,8 @@ function fbStallWatchdog(sq){
     setTimeout(function(){ Java.perform(function(){ try{
       pend.phase="loading"; pend.rid=""; pend.adapter=""; pend.failed=0;
       _loadAttempt(sq, 0);
-    }catch(e){ send({t:"FB_STALL_ERR", seq:sq, e:(""+e).slice(0,80)}); } }); }, 3000);
-  }, 60000);
+    }catch(e){ send({t:"FB_STALL_ERR", seq:sq, e:(""+e).slice(0,80)}); } }); }, 2000);
+  }, 32000);
 }
 // FB "Ad 1 of 2": video 1 plays, a surface-drawn forward button appears, and the reward fires only
 // after BOTH videos. Headless nobody advances it -> it stalls. We advance by CALLING A FUNCTION (not
@@ -301,7 +301,7 @@ function forceFbComplete(sq){
       if(a){ a.onRewardedVideoCompleted(); send({t:"FB_FORCE", seq:sq}); }
       else { send({t:"FB_FORCE_NOREF", seq:sq}); }
     }catch(e){ send({t:"FB_FORCE_ERR", seq:sq, e:(""+e).slice(0,100)}); } });
-  }, 38000);
+  }, 16000);
 }
 function doLoad(seq){ Java.perform(function(){ _loadAttempt(seq, 0); }); }
 function _loadAttempt(seq, reloadN){
@@ -344,11 +344,11 @@ function _loadAttempt(seq, reloadN){
           var act=currentActivity(); if(act===null){ send({t:"SHOW_ERR",seq:sq,e:"no activity"}); return; }
           adRef.show(act, MyListener.$new()); send({t:"SHOWN",seq:sq});
           if(isFb){ forceFbComplete(sq); fbStallWatchdog(sq); }   // Ad 1 of 2: force reward via adapter fn, else reload
-        }catch(e){ send({t:"SHOW_ERR",seq:sq,e:(""+e).slice(0,120)}); } }); }, 10000);
+        }catch(e){ send({t:"SHOW_ERR",seq:sq,e:(""+e).slice(0,120)}); } }); }, 1800);
         return;
       }
-      if(n>30){ clearInterval(iv); pend.phase="idle"; send({t:"LOAD_TIMEOUT", seq:pend.seq}); }
-    }); }, 800);
+      if(n>60){ clearInterval(iv); pend.phase="idle"; send({t:"LOAD_TIMEOUT", seq:pend.seq}); }
+    }); }, 400);
   }catch(e){ send({t:"WATCH_ERR", seq:seq, e:(""+e).slice(0,140)}); }
 }
 
@@ -359,7 +359,7 @@ recv("watch", function onW(m){ send({t:"WATCH_RX", seq:(m&&m.seq)||0}); Java.per
     if(c===null){ send({t:"WATCH_ERR",seq:pend.seq,e:"no app context"}); return; }
     if(!adsInited){
       try{ Java.use("com.google.android.gms.ads.MobileAds").a(c); adsInited=true; send({t:"MOBILEADS_INIT"}); }catch(e){ send({t:"E",m:"init:"+(""+e).slice(0,70)}); }
-      var sq=pend.seq; setTimeout(function(){ doLoad(sq); }, 6000);   // let init settle on first watch
+      var sq=pend.seq; setTimeout(function(){ doLoad(sq); }, 2500);   // let init settle on first watch
     } else { doLoad(pend.seq); }
   }catch(e){ send({t:"WATCH_ERR",seq:(m&&m.seq)||0,e:(""+e).slice(0,120)}); }
 }); recv("watch",onW); });

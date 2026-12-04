@@ -1,5 +1,5 @@
 📦
-463796 /core/android/hooks/genuine_app_ad_driver.js
+463799 /core/android/hooks/genuine_app_ad_driver.js
 290506 /core/android/hooks/genuine_app_ad_driver.js.map
 ✄
 var __defProp = Object.defineProperty;
@@ -14028,8 +14028,8 @@ function fbStallWatchdog(sq) {
           send({ t: "FB_STALL_ERR", seq: sq, e: ("" + e).slice(0, 80) });
         }
       });
-    }, 3e3);
-  }, 6e4);
+    }, 2e3);
+  }, 32e3);
 }
 var FB_ADAPTER = null;
 function installFbForce() {
@@ -14080,7 +14080,7 @@ function forceFbComplete(sq) {
         send({ t: "FB_FORCE_ERR", seq: sq, e: ("" + e).slice(0, 100) });
       }
     });
-  }, 38e3);
+  }, 16e3);
 }
 function doLoad(seq) {
   frida_java_bridge_default.perform(function() {
@@ -14185,16 +14185,16 @@ function _loadAttempt(seq, reloadN) {
                 send({ t: "SHOW_ERR", seq: sq, e: ("" + e).slice(0, 120) });
               }
             });
-          }, 1e4);
+          }, 1800);
           return;
         }
-        if (n > 30) {
+        if (n > 60) {
           clearInterval(iv);
           pend.phase = "idle";
           send({ t: "LOAD_TIMEOUT", seq: pend.seq });
         }
       });
-    }, 800);
+    }, 400);
   } catch (e) {
     send({ t: "WATCH_ERR", seq, e: ("" + e).slice(0, 140) });
   }
@@ -14221,7 +14221,7 @@ recv("watch", function onW(m) {
         var sq = pend.seq;
         setTimeout(function() {
           doLoad(sq);
-        }, 6e3);
+        }, 2500);
       } else {
         doLoad(pend.seq);
       }
