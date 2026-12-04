@@ -1,12 +1,11 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.65",
+  "version": "1.2.66",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Fix lỗi '<asyncio.locks.Lock ...> is bound to a different event loop' khi Hàng Đợi Job tự chuyển sang Job tiếp theo (reset toàn bộ Lock của AdMobBroker/LDPlayer theo event loop mới).",
-    "Phát hiện sớm Char bị Taken Down (safeOffline=1, status=4) cả lúc kiểm tra Char lẫn khi gặp ec=500 để dừng job ngay thay vì đốt lượt QC & chat retry vô ích."
+    "Hiển thị rõ lý do Char bị khóa Taken Down từ server MiraiMind (trường inaccessibleToast, VD: 'Character contains sensitive information and cannot continue chatting.') ngay trong Nhật ký hoạt động ở cả Auto Trọn Gói và Bước 3."
   ],
   "files": [
     "onyx_bundle.enc",
