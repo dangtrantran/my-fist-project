@@ -1,12 +1,12 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.60",
+  "version": "1.2.61",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Thêm Hàng Đợi Job (tab '📋 Hàng Đợi Job' + nút '➕ Thêm vào Hàng Đợi Job') để lên lịch nhiều Char ID / Link chạy nối tiếp qua đêm.",
-    "Khi Job đang chạy hoàn tất đủ mục tiêu (không bị Dừng ngang hay Crash), tool tự nạp cấu hình và chạy tiếp Job tiếp theo trong hàng đợi sau 1.2 giây."
+    "Siết chặt cơ chế giữ khóa (Lease Lock) Kho Chung D1 khi chạy song song 2 máy: khóa cứng theo từng lô ở Auto Trọn Gói, Bước 1 vét kho và Bước 3 Mua từ Kho; máy nào không giữ được khóa trên D1 sẽ bỏ qua ngay (không rơi về dữ liệu local chạy đè).",
+    "Thêm vòng lặp gia hạn khóa tự động mỗi 3 phút trong lúc chạy, tự động nhả sạch toàn bộ khóa khi dừng/tắt app, và hiển thị '🔒 Máy khác đang chạy' trên bảng Kho Gmail."
   ],
   "files": [
     "onyx_bundle.enc",
