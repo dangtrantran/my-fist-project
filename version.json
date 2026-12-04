@@ -1,12 +1,12 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.53",
+  "version": "1.2.54",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Đóng sạch cửa sổ Facebook AudienceNetworkActivity / MBRewardVideoActivity khi dismiss và stall watchdog, không còn chồng 10+ Activity gây ngốn RAM và nghẽn video.",
-    "Rút nhịp chờ giữa các lượt QC (pace 75s -> 26s, retry_wait 40s -> 8s, load/earn timeout 38s/65s) và đẩy đủ log SKIP_MEDIATED / RELOAD / LOAD_FAILED ra UI."
+    "Nâng pace driver AdMob từ 26s lên 56s (retry_wait 10s) để khớp đúng nhịp cooldown ~68-70s của AdMob, tránh bắn 4 phát code 3 NO_FILL sau mỗi QC.",
+    "Lọc gọn log [AdMobCore]: ẩn spam LOAD_FAILED code 3 / RELOAD / SKIP_MEDIATED tạm thời, chỉ giữ cảnh báo lỗi thật và LOAD_NOADMOB / FB_STALL_RETRY."
   ],
   "files": [
     "onyx_bundle.enc",
