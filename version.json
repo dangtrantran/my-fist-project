@@ -1,12 +1,11 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.63",
+  "version": "1.2.64",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Fix lỗi chat nuôi tốn 30 kon/acc: Tự động bắt & lưu imToken thật lúc đăng nhập để chat Photon TCP miễn phí 0 kon không giới hạn thay vì gửi sessionId U_ bị server từ chối.",
-    "Thêm Chat Guard chống trừ kon trên HTTP quickReply & seed_chat_engagement (dừng ngay nếu hết lượt free remainCount=0 hoặc ví bị tụt) và giữ trạng thái Đã nuôi khi đổi qua Char khác."
+    "Tự đồng bộ lịch sử chat từ server (sessionList) khi khôi phục Kho: tự phục hồi trạng thái Đã nuôi: Có cho các acc từng chat trên Char sống (như alejandradevotom, spearsm.aclovio, elwand.adellow) và không bao giờ ghi đè warmed_up=False khi Chat Guard bỏ qua quickReply có phí."
   ],
   "files": [
     "onyx_bundle.enc",
