@@ -1,12 +1,12 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.61",
+  "version": "1.2.62",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Siết chặt cơ chế giữ khóa (Lease Lock) Kho Chung D1 khi chạy song song 2 máy: khóa cứng theo từng lô ở Auto Trọn Gói, Bước 1 vét kho và Bước 3 Mua từ Kho; máy nào không giữ được khóa trên D1 sẽ bỏ qua ngay (không rơi về dữ liệu local chạy đè).",
-    "Thêm vòng lặp gia hạn khóa tự động mỗi 3 phút trong lúc chạy, tự động nhả sạch toàn bộ khóa khi dừng/tắt app, và hiển thị '🔒 Máy khác đang chạy' trên bảng Kho Gmail."
+    "Fix lỗi ec=80001 (Price has changed) khi Auto Trọn Gói gặp Char có giá Album khác Số Kon nhập (VD: Album 10 kon nhưng Khóa Chat 180 kon -> tự chuyển Mở khóa Chat 180 kon hoặc tự khớp đúng giá Album thực tế trên server).",
+    "Nới nhẹ khung bên trái (505px) & thu gọn chữ nút Hàng Đợi để không bị cắt ô Số LD / Số Kon / nút Thêm Hàng Đợi trên màn hình 1366x768."
   ],
   "files": [
     "onyx_bundle.enc",
