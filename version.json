@@ -1,11 +1,12 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.64",
+  "version": "1.2.65",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Tự đồng bộ lịch sử chat từ server (sessionList) khi khôi phục Kho: tự phục hồi trạng thái Đã nuôi: Có cho các acc từng chat trên Char sống (như alejandradevotom, spearsm.aclovio, elwand.adellow) và không bao giờ ghi đè warmed_up=False khi Chat Guard bỏ qua quickReply có phí."
+    "Fix lỗi '<asyncio.locks.Lock ...> is bound to a different event loop' khi Hàng Đợi Job tự chuyển sang Job tiếp theo (reset toàn bộ Lock của AdMobBroker/LDPlayer theo event loop mới).",
+    "Phát hiện sớm Char bị Taken Down (safeOffline=1, status=4) cả lúc kiểm tra Char lẫn khi gặp ec=500 để dừng job ngay thay vì đốt lượt QC & chat retry vô ích."
   ],
   "files": [
     "onyx_bundle.enc",
