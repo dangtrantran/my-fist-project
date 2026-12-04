@@ -1,5 +1,5 @@
 📦
-463799 /core/android/hooks/genuine_app_ad_driver.js
+464283 /core/android/hooks/genuine_app_ad_driver.js
 290506 /core/android/hooks/genuine_app_ad_driver.js.map
 ✄
 var __defProp = Object.defineProperty;
@@ -13817,18 +13817,50 @@ function makeFscc() {
   }
   return FSCC_CLASS;
 }
+var _AD_ACTS = [
+  "com.google.android.gms.ads.AdActivity",
+  "com.facebook.ads.AudienceNetworkActivity",
+  "com.mbridge.msdk.reward.player.MBRewardVideoActivity"
+];
+function _isAdAct(a) {
+  try {
+    var n = "" + a.getClass().getName();
+    for (var i = 0; i < _AD_ACTS.length; i++) {
+      if (n === _AD_ACTS[i]) return true;
+    }
+  } catch (e) {
+  }
+  return false;
+}
+function finishAdActivities() {
+  _AD_ACTS.forEach(function(cn) {
+    try {
+      frida_java_bridge_default.choose(cn, { onMatch: function(a) {
+        var ra = frida_java_bridge_default.retain(a);
+        frida_java_bridge_default.scheduleOnMainThread(function() {
+          try {
+            if (!ra.isFinishing()) ra.finish();
+          } catch (e) {
+          }
+        });
+      }, onComplete: function() {
+      } });
+    } catch (e) {
+    }
+  });
+}
 function currentActivity() {
-  var act = null;
+  var host = null, any = null;
   frida_java_bridge_default.choose("android.app.Activity", { onMatch: function(a) {
-    if (!act) {
-      try {
-        if (!a.isFinishing()) act = a;
-      } catch (e) {
-      }
+    try {
+      if (a.isFinishing()) return;
+      if (!any) any = a;
+      if (!host && !_isAdAct(a)) host = a;
+    } catch (e) {
     }
   }, onComplete: function() {
   } });
-  return act;
+  return host || any;
 }
 function readInfo(ad) {
   var out = { rid: "", adapter: "" };
@@ -14007,15 +14039,7 @@ function fbStallWatchdog(sq) {
     }
     pend.stallRetries++;
     send({ t: "FB_STALL_RETRY", seq: sq, n: pend.stallRetries });
-    frida_java_bridge_default.scheduleOnMainThread(function() {
-      try {
-        var a = currentActivity();
-        if (a) {
-          a.finish();
-        }
-      } catch (e) {
-      }
-    });
+    finishAdActivities();
     setTimeout(function() {
       frida_java_bridge_default.perform(function() {
         try {
@@ -14233,18 +14257,9 @@ recv("watch", function onW(m) {
 });
 recv("dismiss", function onD(m) {
   frida_java_bridge_default.perform(function() {
-    try {
-      frida_java_bridge_default.choose("com.google.android.gms.ads.AdActivity", { onMatch: function(a) {
-        try {
-          a.finish();
-        } catch (e) {
-        }
-      }, onComplete: function() {
-      } });
-      pend.phase = "idle";
-      send({ t: "DISMISSED" });
-    } catch (e) {
-    }
+    finishAdActivities();
+    pend.phase = "idle";
+    send({ t: "DISMISSED" });
   });
   recv("dismiss", onD);
 });

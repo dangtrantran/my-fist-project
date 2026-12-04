@@ -161,7 +161,25 @@ function makeFscc(){
   return FSCC_CLASS;
 }
 
-function currentActivity(){ var act=null; Java.choose("android.app.Activity",{ onMatch:function(a){ if(!act){ try{ if(!a.isFinishing()) act=a; }catch(e){} } }, onComplete:function(){} }); return act; }
+var _AD_ACTS = [
+  "com.google.android.gms.ads.AdActivity",
+  "com.facebook.ads.AudienceNetworkActivity",
+  "com.mbridge.msdk.reward.player.MBRewardVideoActivity"
+];
+function _isAdAct(a){ try{ var n=""+a.getClass().getName(); for(var i=0;i<_AD_ACTS.length;i++){ if(n===_AD_ACTS[i]) return true; } }catch(e){} return false; }
+function finishAdActivities(){
+  _AD_ACTS.forEach(function(cn){
+    try{ Java.choose(cn,{ onMatch:function(a){ var ra=Java.retain(a); Java.scheduleOnMainThread(function(){ try{ if(!ra.isFinishing()) ra.finish(); }catch(e){} }); }, onComplete:function(){} }); }catch(e){}
+  });
+}
+function currentActivity(){
+  var host=null, any=null;
+  Java.choose("android.app.Activity",{
+    onMatch:function(a){ try{ if(a.isFinishing()) return; if(!any) any=a; if(!host && !_isAdAct(a)) host=a; }catch(e){} },
+    onComplete:function(){}
+  });
+  return host || any;
+}
 function readInfo(ad){ var out={rid:"",adapter:""}; try{ var Z=Java.use("com.google.android.gms.internal.ads.zzcdj"); var a=Java.cast(ad,Z); var x=a.getResponseInfo();
   if(x!==null){ var ts=""; try{ ts=""+x.toString(); }catch(e){}
     var m=ts.match(/"Response ID":\s*"([^"]+)"/); if(m && m[1]!=="null") out.rid=m[1];
@@ -256,7 +274,7 @@ function fbStallWatchdog(sq){
     if(pend.stallRetries>=2){ send({t:"FB_STALL_GIVEUP", seq:sq, n:pend.stallRetries}); return; }
     pend.stallRetries++;
     send({t:"FB_STALL_RETRY", seq:sq, n:pend.stallRetries});
-    Java.scheduleOnMainThread(function(){ try{ var a=currentActivity(); if(a){ a.finish(); } }catch(e){} });
+    finishAdActivities();
     setTimeout(function(){ Java.perform(function(){ try{
       pend.phase="loading"; pend.rid=""; pend.adapter=""; pend.failed=0;
       _loadAttempt(sq, 0);
@@ -364,7 +382,7 @@ recv("watch", function onW(m){ send({t:"WATCH_RX", seq:(m&&m.seq)||0}); Java.per
   }catch(e){ send({t:"WATCH_ERR",seq:(m&&m.seq)||0,e:(""+e).slice(0,120)}); }
 }); recv("watch",onW); });
 
-recv("dismiss", function onD(m){ Java.perform(function(){ try{ Java.choose("com.google.android.gms.ads.AdActivity",{ onMatch:function(a){ try{a.finish();}catch(e){} }, onComplete:function(){} }); pend.phase="idle"; send({t:"DISMISSED"}); }catch(e){} }); recv("dismiss",onD); });
+recv("dismiss", function onD(m){ Java.perform(function(){ finishAdActivities(); pend.phase="idle"; send({t:"DISMISSED"}); }); recv("dismiss",onD); });
 
 // Liveness probe for the host: PONG is sent on the Frida JS thread, so a missing reply means the
 // ARM-translated process froze on show and took the JS loop with it (hard-wedge) -> host reboots.

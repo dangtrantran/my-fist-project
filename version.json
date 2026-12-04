@@ -1,14 +1,12 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.52",
+  "version": "1.2.53",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Tăng tốc driver AdMob ~30s/lượt: giảm độ trễ show (10s -> 1.8s), Facebook force complete (38s -> 16s), khởi tạo lần đầu (6s -> 2.5s) và cooldown giữa các QC (0.8-1.5s).",
-    "Chặn sớm acc đã từng mở khóa 1 Char (has_any_bot_unlock + đồng bộ session/unlockedList trước khi cày QC) để không lặp lỗi ec=500 như CorkPinuelas.",
-    "Không chat bồi lại khi vừa nuôi >= 10 câu trên Char sống, tránh trừ nhầm chatCoin từ 180 xuống 170 kon.",
-    "Thay thế Char nuôi mặc định C20041431 (Taken Down) sang C17701148 kèm đọc chuẩn completeCount 15/15."
+    "Đóng sạch cửa sổ Facebook AudienceNetworkActivity / MBRewardVideoActivity khi dismiss và stall watchdog, không còn chồng 10+ Activity gây ngốn RAM và nghẽn video.",
+    "Rút nhịp chờ giữa các lượt QC (pace 75s -> 26s, retry_wait 40s -> 8s, load/earn timeout 38s/65s) và đẩy đủ log SKIP_MEDIATED / RELOAD / LOAD_FAILED ra UI."
   ],
   "files": [
     "onyx_bundle.enc",
