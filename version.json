@@ -1,12 +1,12 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.59",
+  "version": "1.2.60",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Tự động lưu checkpoint job đang chạy (onyx_active_job.json) mỗi lần tiến độ tăng; nếu app bị crash, tắt ngang hoặc bấm Dừng giữa chừng sẽ báo lỗi rõ ràng và ghi lại lịch sử.",
-    "Thêm bảng cảnh báo & nút '▶ Tiếp tục Job' (+ '✖ Bỏ job') ngay tại khu Điều Khiển & Tiến Độ: bấm vào là tự nạp lại cấu hình + chạy nối tiếp phần kon/lượt còn thiếu như TTMTool."
+    "Thêm Hàng Đợi Job (tab '📋 Hàng Đợi Job' + nút '➕ Thêm vào Hàng Đợi Job') để lên lịch nhiều Char ID / Link chạy nối tiếp qua đêm.",
+    "Khi Job đang chạy hoàn tất đủ mục tiêu (không bị Dừng ngang hay Crash), tool tự nạp cấu hình và chạy tiếp Job tiếp theo trong hàng đợi sau 1.2 giây."
   ],
   "files": [
     "onyx_bundle.enc",
