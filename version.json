@@ -1,13 +1,12 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.58",
+  "version": "1.2.59",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Tối ưu nhẹ máy Xeon/chống treo UI (Not Responding) lúc Rà Kho: hạ lô nạp từ 20 xuống tối đa 6-8 acc (vừa số LD), giới hạn tối đa 2 acc chat nuôi/mua nền song song.",
-    "Giảm CaptchaBroker xuống 1 Chromium khi chạy >=3 tab LDPlayer và hạ thread pool OnyxIO để nhường CPU cho giả lập.",
-    "Giãn chu kỳ redraw bảng Kho Gmail khi đang chạy từ 1.6s lên 15s và gom nhịp log 180ms cho mượt giao diện."
+    "Tự động lưu checkpoint job đang chạy (onyx_active_job.json) mỗi lần tiến độ tăng; nếu app bị crash, tắt ngang hoặc bấm Dừng giữa chừng sẽ báo lỗi rõ ràng và ghi lại lịch sử.",
+    "Thêm bảng cảnh báo & nút '▶ Tiếp tục Job' (+ '✖ Bỏ job') ngay tại khu Điều Khiển & Tiến Độ: bấm vào là tự nạp lại cấu hình + chạy nối tiếp phần kon/lượt còn thiếu như TTMTool."
   ],
   "files": [
     "onyx_bundle.enc",
