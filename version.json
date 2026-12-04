@@ -1,12 +1,12 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.62",
+  "version": "1.2.63",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Fix lỗi ec=80001 (Price has changed) khi Auto Trọn Gói gặp Char có giá Album khác Số Kon nhập (VD: Album 10 kon nhưng Khóa Chat 180 kon -> tự chuyển Mở khóa Chat 180 kon hoặc tự khớp đúng giá Album thực tế trên server).",
-    "Nới nhẹ khung bên trái (505px) & thu gọn chữ nút Hàng Đợi để không bị cắt ô Số LD / Số Kon / nút Thêm Hàng Đợi trên màn hình 1366x768."
+    "Fix lỗi chat nuôi tốn 30 kon/acc: Tự động bắt & lưu imToken thật lúc đăng nhập để chat Photon TCP miễn phí 0 kon không giới hạn thay vì gửi sessionId U_ bị server từ chối.",
+    "Thêm Chat Guard chống trừ kon trên HTTP quickReply & seed_chat_engagement (dừng ngay nếu hết lượt free remainCount=0 hoặc ví bị tụt) và giữ trạng thái Đã nuôi khi đổi qua Char khác."
   ],
   "files": [
     "onyx_bundle.enc",
