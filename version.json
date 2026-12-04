@@ -1,12 +1,12 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.55",
+  "version": "1.2.56",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Thêm tab '📱 Proxy Giả Lập' nằm ngay cạnh tab '💬 Tin Nhắn Nuôi' để gắn proxy riêng từng dòng cho từng tab LDPlayer xem QC mà không đụng Proxy tạo acc/khôi phục.",
-    "Tách riêng bộ đếm lỗi 'shown but not earned' (tối đa 3 lần liên tiếp) không cộng dồn với no fill thành (3/2), nâng earn_timeout lên 85s và nới retry no fill khi nhiều tab dùng chung IP."
+    "Cache set_proxy của CentralAdMobBroker: chỉ gắn proxy 1 lần cho mỗi tab LDPlayer, các lần QC sau tự check nhanh bỏ qua gắn lại cho nhẹ máy (tự reset cache nếu tab reboot).",
+    "Thêm nút '⚡ Check nhanh' trong tab '📱 Proxy Giả Lập' và tự check song song ~1-3s lúc bấm Bắt Đầu xem IP sống & độ trễ."
   ],
   "files": [
     "onyx_bundle.enc",
