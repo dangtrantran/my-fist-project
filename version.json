@@ -1,16 +1,15 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.50",
+  "version": "1.2.51",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Chạy offline 100% trên máy (local_miraimind_rpc), không phụ thuộc server ngoài.",
-    "Cố định chế độ chat cơ bản miễn phí (chat_basic) cho mọi loại acc, không trừ kẹo khi nuôi chat.",
-    "Bộ đếm mục tiêu tính theo kon thực nhận (1/2 giá mua) và không ép ô Số Kon theo link.",
-    "Nút rà soát nhanh Kho Acc sẵn có đủ kẹo & chưa mua hết -> Mua trước rồi mới tạo Acc mới.",
-    "Tự động tối ưu & phục hồi giả lập LDPlayer (30 FPS, tắt tiếng, tắt animation) khi treo/crash.",
-    "Giao diện 2 cột hiện đại + Tab Job Đã Làm Theo Char ID + Tự động lưu acc khi đóng tool + Auto-Update GitHub."
+    "Thay thế Char nuôi mặc định C20041431 (đã bị Taken Down) sang Char sống C17701148 kèm kiểm tra tự động qua BXH để tránh lỗi ec=500 khi mở khóa.",
+    "Tự động coi các acc chỉ từng nuôi C20041431 hoặc dưới 8 câu là chưa nuôi đủ, đồng thời chat bồi 10 câu trên Char sống rồi thử lại nếu dính ec=500.",
+    "Sửa đọc thiếu completeCount trong dailyBonusEntrance (nhận diện chính xác acc đã hết 15/15 lượt QC thay vì lặp pending vô hạn).",
+    "Bổ sung polling xác nhận status=2 / unlocked=true sau khi gọi unlockBotAlbum.",
+    "Gộp lịch sử last_warmed_bots khi cập nhật Kho và sửa lỗi nhận nhầm thông báo chưa mở từ trước."
   ],
   "files": [
     "onyx_bundle.enc",
