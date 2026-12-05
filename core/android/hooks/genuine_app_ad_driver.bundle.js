@@ -14104,7 +14104,7 @@ function forceFbComplete(sq) {
         send({ t: "FB_FORCE_ERR", seq: sq, e: ("" + e).slice(0, 100) });
       }
     });
-  }, 16e3);
+  }, 26e3);
 }
 function doLoad(seq) {
   frida_java_bridge_default.perform(function() {

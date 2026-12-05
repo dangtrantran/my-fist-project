@@ -319,7 +319,7 @@ function forceFbComplete(sq){
       if(a){ a.onRewardedVideoCompleted(); send({t:"FB_FORCE", seq:sq}); }
       else { send({t:"FB_FORCE_NOREF", seq:sq}); }
     }catch(e){ send({t:"FB_FORCE_ERR", seq:sq, e:(""+e).slice(0,100)}); } });
-  }, 16000);
+  }, 26000);
 }
 function doLoad(seq){ Java.perform(function(){ _loadAttempt(seq, 0); }); }
 function _loadAttempt(seq, reloadN){

@@ -1,13 +1,14 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.69",
+  "version": "1.2.70",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Tự động phân loại và đưa toàn bộ acc bị server gắn cờ không mua được gì (chặn cả Mua Album lẫn Mở Chat ec=500, hoặc chặn Album và đã dùng hết 1 lượt Mở Chat) vào trạng thái 🔴 Banned riêng biệt, tô đỏ nổi bật dưới đáy bảng và không còn tính nhầm vào số acc Rảnh hay Ví sạch.",
-    "Thêm bộ lọc '🟢 Chỉ acc Sạch (ẩn Banned)' và '🔴 Banned (gắn cờ không mua được)' trong Kho Gmail Riêng (giúp lọc -> Chọn tất cả -> Xóa sạch acc Banned trong 2 click), hiển thị số lượng 🔴 Banned ngay trên thanh trạng thái Kho.",
-    "Tự kiểm tra chéo 0-kon sang cổng còn lại ngay khi acc dính ec=500 trong Auto Trọn Gói / Rà Kho để chốt Banned tức thì; tự động bỏ qua toàn bộ acc Banned ở Bước 1, Bước 2, Bước 3 và Auto Trọn Gói."
+    "Hoàn thiện đủ 3 lớp định danh phần cứng Momo offline trong local_miraimind_rpc.py: sửa chuẩn sign_mmuid_101 / decode_mmuid_107 (khắc phục lỗi trả rỗng mmuid=\"\" từ server, nhận đúng 40-hex MMUID v1 thật và chặn sentinel 6666), triển khai đầy đủ sign_mmuid_v3_102 / decode_mmuid_v3_103 (libmmsmses.so AES-256-CBC + SHA-256) và sign_hdata_102 (libsmses.so AES-128-CBC + SHA-512 + Base64.DEFAULT).",
+    "Sửa triệt để lỗi patch DeviceProfile.uagent() (giữ nguyên method gọi được thay vì property), căn chỉnh Uagent theo APK (zh-Hant-TW-zh / zh-Hant-HK-zh / zh-Hans-CN-zh / id-ID), đồng bộ hdata_language + SIM/cell theo vùng GeoIP và giữ nguyên proxy riêng (sid=xxxx) xuyên suốt phiên API của từng acc.",
+    "Sửa kiểm tra Taken Down & mua Album theo live_geo (album_lang) đồng nhất cho cả Auto Trọn Gói lẫn Bước 3, cho phép acc đã nuôi >= 5 câu tiếp tục mua kể cả khi quickReply remainCount=0, và hạ clean-gate verify TTL (_PURCHASE_VERIFY_TTL_S) xuống 30 phút (1800s).",
+    "Thêm check 0-kon tự động sau mỗi 5 lượt QC để dừng sớm nếu acc mới dính cờ, giãn cooldown QC (4-8s), đồng bộ ngưỡng forceFbComplete (16s -> 26s) vào genuine_app_ad_driver và danh sách file auto-update."
   ],
   "files": [
     "onyx_bundle.enc",
@@ -15,6 +16,8 @@
     "app_icon.ico",
     "version.json",
     "README.md",
-    "Onyx_Bot_Chat.bat"
+    "Onyx_Bot_Chat.bat",
+    "core/android/hooks/genuine_app_ad_driver.js",
+    "core/android/hooks/genuine_app_ad_driver.bundle.js"
   ]
 }
