@@ -1,11 +1,14 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.66",
+  "version": "1.2.67",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Hiển thị rõ lý do Char bị khóa Taken Down từ server MiraiMind (trường inaccessibleToast, VD: 'Character contains sensitive information and cannot continue chatting.') ngay trong Nhật ký hoạt động ở cả Auto Trọn Gói và Bước 3."
+    "Sàng lọc 0-kon tự động trước khi cày QC (cả Rà Kho và Acc mới): kiểm tra cổng mua không tốn kẹo (ec=50001 sạch vs ec=500 dính cờ), tự gắn nhãn phân tách theo chế độ (Mua Album / Mở Chat) để bỏ qua ngay acc dính cờ, ưu tiên đẩy các acc sạch ví cao lên cày bù trước và không dừng oan cả Job.",
+    "Tối ưu chuyên sâu Tool: tăng tốc Rà Kho (lô 12 acc, 8 luồng song song), sửa lỗi dừng nạp batch sớm khi 1 lô bị lọc sạch, vá rò rỉ kết nối HTTP (stop()) khi nhả acc Kho, bỏ chat bồi 10 câu vô ích khi dính cờ ec=500.",
+    "Tối ưu chuyên sâu Giả lập LDPlayer & AdMob: hạ 15 FPS + tắt audio nền/thu nhỏ + tách sạch leidians.config không ghi nhầm khóa VM + chống trùng AndroidID/MAC khi clone tab + bảo vệ OOM cho frida-server + tự dọn RAM/WebView cache định kỳ sau mỗi 5 acc/tab.",
+    "Phục hồi giả lập 2 tầng thông minh (Soft-Recover app/Frida trong ~5s trước khi Hard-Reboot tab), tự nhận đúng bản LDPlayer9/LDPlayer14 đang chạy, đồng bộ chạy đa tab thực sự cho cả Bước 1 và chuẩn hóa cấu hình tốc độ AdMob Driver."
   ],
   "files": [
     "onyx_bundle.enc",
