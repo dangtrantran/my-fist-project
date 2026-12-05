@@ -1,12 +1,13 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.68",
+  "version": "1.2.69",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Tự động xoay mã phiên (-sid- / -session- / -sessid-) cho Proxy dân cư xoay (ProxyEmpire, DataImpulse, Evomi, Enode...) theo đúng từng acc (hoặc theo cấu hình acc/proxy): chỉ cần dán 1 dòng proxy duy nhất, mỗi acc tự nhận 1 IP dân cư riêng cố định suốt quá trình tạo acc + Geetest + OTP + mua, xong tự xoay sang IP mới hoàn toàn ở acc kế tiếp.",
-    "Hiển thị rõ mã phiên (sid=xxxxxxxx) ngay trong nhật ký GeoIP / Khôi phục Kho để dễ theo dõi từng acc đang chạy IP riêng."
+    "Tự động phân loại và đưa toàn bộ acc bị server gắn cờ không mua được gì (chặn cả Mua Album lẫn Mở Chat ec=500, hoặc chặn Album và đã dùng hết 1 lượt Mở Chat) vào trạng thái 🔴 Banned riêng biệt, tô đỏ nổi bật dưới đáy bảng và không còn tính nhầm vào số acc Rảnh hay Ví sạch.",
+    "Thêm bộ lọc '🟢 Chỉ acc Sạch (ẩn Banned)' và '🔴 Banned (gắn cờ không mua được)' trong Kho Gmail Riêng (giúp lọc -> Chọn tất cả -> Xóa sạch acc Banned trong 2 click), hiển thị số lượng 🔴 Banned ngay trên thanh trạng thái Kho.",
+    "Tự kiểm tra chéo 0-kon sang cổng còn lại ngay khi acc dính ec=500 trong Auto Trọn Gói / Rà Kho để chốt Banned tức thì; tự động bỏ qua toàn bộ acc Banned ở Bước 1, Bước 2, Bước 3 và Auto Trọn Gói."
   ],
   "files": [
     "onyx_bundle.enc",
