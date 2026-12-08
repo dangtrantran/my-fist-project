@@ -167,13 +167,59 @@ var _AD_ACTS = [
   "com.mbridge.msdk.reward.player.MBRewardVideoActivity"
 ];
 function _isAdAct(a){ try{ var n=""+a.getClass().getName(); for(var i=0;i<_AD_ACTS.length;i++){ if(n===_AD_ACTS[i]) return true; } }catch(e){} return false; }
+function _listActivitiesFromThread(){
+  var out=[];
+  try{
+    var AT=Java.use("android.app.ActivityThread");
+    var cur=AT.currentActivityThread();
+    if(!cur) return out;
+    var f=cur.getClass().getDeclaredField("mActivities");
+    f.setAccessible(true);
+    var map=f.get(cur);
+    if(!map) return out;
+    var ActivityCls=Java.use("android.app.Activity");
+    var vals=Java.use("java.util.Map").values.call(map).toArray();
+    for(var i=0;i<vals.length;i++){
+      try{
+        var rec=vals[i];
+        if(!rec) continue;
+        var af=rec.getClass().getDeclaredField("activity");
+        af.setAccessible(true);
+        var actObj=af.get(rec);
+        if(!actObj) continue;
+        var act=Java.cast(actObj, ActivityCls);
+        if(!act.isFinishing()) out.push(act);
+      }catch(e){}
+    }
+  }catch(e){}
+  return out;
+}
 function finishAdActivities(){
+  var acts=_listActivitiesFromThread();
+  for(var i=0;i<acts.length;i++){
+    if(_isAdAct(acts[i])){
+      (function(a){
+        var ra=Java.retain(a);
+        Java.scheduleOnMainThread(function(){ try{ if(!ra.isFinishing()) ra.finish(); }catch(e){} });
+      })(acts[i]);
+    }
+  }
   _AD_ACTS.forEach(function(cn){
     try{ Java.choose(cn,{ onMatch:function(a){ var ra=Java.retain(a); Java.scheduleOnMainThread(function(){ try{ if(!ra.isFinishing()) ra.finish(); }catch(e){} }); }, onComplete:function(){} }); }catch(e){}
   });
 }
 function currentActivity(){
   var host=null, any=null;
+  var acts=_listActivitiesFromThread();
+  for(var i=0;i<acts.length;i++){
+    try{
+      var a=acts[i];
+      if(a.isFinishing()) continue;
+      if(!any) any=a;
+      if(!host && !_isAdAct(a)) host=a;
+    }catch(e){}
+  }
+  if(host || any) return host || any;
   Java.choose("android.app.Activity",{
     onMatch:function(a){ try{ if(a.isFinishing()) return; if(!any) any=a; if(!host && !_isAdAct(a)) host=a; }catch(e){} },
     onComplete:function(){}
