@@ -1,14 +1,14 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.88",
+  "version": "1.2.89",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Sửa 2 lỗi luồng Cày Mã Mời: giữ nguyên IP Proxy phiên vừa reg/chat khi nhập mã (không nhảy IP đột ngột sát giây nộp) & không cắt sớm acc đang ủ chín 21p.",
-    "Sửa triệt để lỗi Photon EOF/0 gói ở chế độ Nuôi Acc Chat Char (timeout 35s, nhận Server ACK, chat nhanh 1.6s/câu).",
-    "Rút gọn toàn bộ popup thông báo & cập nhật (không tràn màn hình mất nút OK/Yes).",
-    "Giao diện TTMTool Dark Slate + Tra Cứu Job + tối ưu RAM & LDPlayer 2GB/10FPS."
+    "Nâng cấp GmailVip.vn chuẩn TTMTool: khóa chống trùng CMSNT (hết lỗi xóa kho khi chạy đa luồng), hỗ trợ Google SSO (ID 1053), nút 🔑 Mua 100 OTP (3k) 1 chạm & tự dừng ngay khi Key OTP hết lượt.",
+    "Sửa luồng Cày Mã Mời: giữ nguyên IP Proxy phiên vừa reg/chat khi nhập mã & không cắt sớm acc ủ chín 21p.",
+    "Sửa triệt để lỗi Photon EOF/0 gói ở chế độ Nuôi Acc Chat Char (timeout 35s, Server ACK, chat nhanh 1.6s/câu).",
+    "Rút gọn toàn bộ popup thông báo & tối ưu giao diện TTMTool Dark Slate + Tra Cứu Job."
   ],
   "files": [
     "onyx_bundle.enc",
