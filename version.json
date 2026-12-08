@@ -1,25 +1,14 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.85",
+  "version": "1.2.86",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Thêm chế độ 💬 NUÔI ACC CHAT CHAR: lấy acc sạch từ Kho chat miễn phí (0 kon, 0đ mail, không mở LDPlayer) trực tiếp với đúng Link/ID Char Free người dùng điền; tự lấy Photon imToken miễn phí, tự ưu tiên acc chưa chat Char đó/chưa đánh thức ngày UTC+8, cập nhật realtime lên bảng Kho và hỗ trợ đầy đủ Hàng Đợi, Lịch Sử & Tra Cứu.",
-    "Thêm trang Tra Cứu Job (và bộ lọc nhanh trong Lịch Sử Job): tìm tức thì theo Mã Mời, ID/Link Char, Album PID, Tên Char hoặc Email; hiển thị 4 thẻ KPI tổng hợp, danh sách acc đã thực hiện, nút Copy Email 1 chạm, cảnh báo & gỡ Cooldown tác giả, nháy đúp nạp thẳng vào Chiến Dịch.",
-    "Nâng cấp toàn bộ giao diện chuẩn TTMTool Dark Slate + Royal Blue (Sidebar 5 trang, Topbar trạng thái live, KPI cards, khóa giãn dọc khi phóng to 1080p/2K, ẩn label thừa theo chế độ) kết hợp tối ưu chống lag (batch repaint bảng, giới hạn log 300 dòng, trim RAM định kỳ & tối ưu giả lập LDPlayer 2GB/10FPS).",
-    "Chống đốt tiền mail & tối ưu tỉ lệ mua: thêm Pre-rent Gate kiểm tra Char trước khi thuê mail, lọc cứng chỉ dùng @gmail.com cho luồng mua, tự lấy Photon imToken free & đánh thức 5 câu theo ngày Đài Loan (UTC+8), khóa chặt quickReply không trừ nhầm kon thật, tách 2 tầng canary (<=100 vs >100 kon), ưu tiên acc Tier-2 cho album >100 kon, và tự đẩy Creator Cooldown (6h -> 24h -> 72h) dừng sớm sau 2 acc sạch gặp ec=500.",
-    "Tích hợp đầy đủ API mua mail theo Product ID của https://gmailvip.vn/ (/api/buy_product.php, /api/products.php, /api/profile.php): thêm ô nhập nhiều Product ID (tự xoay vòng & dự phòng khi hết hàng), ô Key OTP (email.api999api.com cho mail rác 5đ ID 3650–3657), hộp thoại 📦 Chọn SP lọc theo giá/tồn kho/kiểu đọc OTP, kiểm tra số dư + tồn kho từng ID, và tự động nhận diện đọc OTP qua cả Microsoft Graph API / IMAP XOAUTH2 (cho Hotmail/Outlook OAuth2 như 3435, 3444, 2319, 1307...) lẫn api999api.com.",
-    "Bảo vệ chống khóa cổng thanh toán Char mục tiêu (ec=500): đảo thứ tự precheck 0-kon sang lọc acc qua Char public top-rank (canary: C14897609/C18665807/C16132968 cho Album, C20112822/C20112195 cho Mở Chat, luôn chặn cứng wallet < price để không bao giờ tiêu kẹo) TRƯỚC khi chạm vào Char của khách, đồng thời cache trạng thái sống 300s để acc bẩn tuyệt đối không spam request lỗi vào Char mục tiêu.",
-    "Khắc phục lỗi 'SHOW_ERR: no activity' khi cày quảng cáo trên LDPlayer (x86_64 ART): bổ sung cơ chế tìm Activity trực tiếp từ ActivityThread.currentActivityThread().mActivities trong genuine_app_ad_driver (thay vì chỉ phụ thuộc Java.choose hay trả null).",
-    "Bổ sung nhận diện Char bị khóa cổng thanh toán phía Tác giả (ec=500 dù safeOffline=0, ví dụ C20113133): tự đối chiếu chéo với Char chuẩn đang sống trước khi gắn cờ tài khoản, giúp dừng sớm Job lỗi và bảo vệ 100% acc sạch trong Kho không bị đánh dấu nhầm.",
-    "Bảo vệ chống treo luồng & chống tốn tiền Gmail khi Proxy hết dung lượng GB / báo lỗi HTTP 407 (Proxy Authentication Required): tự ngắt phiên chat ngay lập tức khi gặp HTTP 407 hoặc 3 câu lỗi mạng liên tiếp (thay vì lặp 48 câu chờ timeout), tự đổi sang node Proxy sống nếu phiên lẻ đứt giữa chừng, hoặc dừng sớm toàn bộ Job kèm lưu Checkpoint (▶ Tiếp tục Job) + giữ nguyên các acc vừa tạo trong Kho để tái sử dụng ngay khi nạp lại Proxy.",
-    "Tối ưu tốc độ Cày Mã Mời (~2 phút/acc, KHÔNG cần chờ ủ 21 phút): tự động nâng chat mồi lên 24-25 câu chia đều trên 2 Char miễn phí khác nhau (vừa qua mốc 20 câu free để phát sinh giao dịch tiêu giftCoin thật 30->12 trên ví, vừa tạo lịch sử 2 phòng chat) — đã kiểm chứng ăn ngay ec=0 (+100 giftCoin) ở đúng 120 giây tuổi trên mã D5gP3u.",
-    "Hoàn thiện cơ chế vượt xét duyệt 7 ngày cho các mã mời bị kiểm duyệt gắt (như D5gP3u): tự động tái sử dụng acc sạch < 22.5h trong Kho (0đ tiền mail), lọc bỏ IP trường học/datacenter (140.x / hosting), dựng phiên HTTP sạch trước lúc bấm mã, và tự chuyển sang chế độ Ủ Chín 21 phút ngay khi phát hiện mã mời chặn acc vừa tạo (< 20 phút) — đã kiểm chứng ăn 3/3 (100% ec=0, +100 giftCoin) trực tiếp trên D5gP3u.",
-    "Khắc phục triệt để lỗi đơ/lag giao diện và không mở lại được cửa sổ khi thu nhỏ (Minimize) lúc đang chạy Job: gỡ bỏ cơ chế setUpdatesEnabled(False/True) gây vẽ lại toàn cửa sổ mỗi 180ms trên Windows 11, tạm ngưng render log & bảng khi thu nhỏ, chuyển cập nhật trạng thái acc sang sửa trực tiếp từng dòng O(1) thay vì dựng lại 2,300+ ô bảng, và dùng orjson (Rust) để đọc/ghi kho onyx_pool_vault.json ~3MB trong ~3ms không khóa luồng giao diện.",
-    "Tính chính xác số lượt mã mời còn thiếu (success_count + in_flight < target_count) và giới hạn số luồng thực tế theo số lượt cần chạy: khi chỉ còn thiếu 1 lượt (kể cả đang để Luồng >= 2) sẽ chỉ mua đúng 1 Gmail và nhập đúng 1 lượt, tuyệt đối không mua thừa acc hay nhập lố mục tiêu.",
-    "Khắc phục triệt để lỗi '7 天內進行二次核實' (xét duyệt 7 ngày) khi Cày Mã Mời: loại bỏ hoàn toàn rò rỉ IP mạng nhà qua cổng TCP 8001 của PhotonChatClient bằng cách chuyển chat mồi của luồng Mã Mời đi 100% qua HTTPS quickReply xuyên Proxy Taiwan, đồng thời bổ sung đủ trình tự API gốc (get_guest_register_award_raw + get_special_tasks_raw + refresh_common_ext_snapshot) trước khi nhập mã.",
-    "Chặn lỗi tự động hạ cấp (downgrade) từ bản local mới hơn về bản cũ trên GitHub khi mở CayKonMiraiMind.exe, tự chờ khi BambooMMO báo vướng đơn chờ OTP, giãn nhịp gửi mã mời (>= 25s) và dừng sớm nếu mã mời chạm giới hạn."
+    "Rút gọn toàn bộ popup thông báo & cập nhật (không tràn màn hình mất nút OK/Yes).",
+    "Giao diện mới chuẩn TTMTool (gọn, mượt, hết giãn dọc 1080p, tối ưu RAM & LDPlayer 2GB/10FPS).",
+    "Thêm chế độ Nuôi Acc Chat Char (0 kon, 0đ mail, chat thẳng với link Char điền vào).",
+    "Thêm Tra Cứu Job (Mã Mời / ID Char / Album PID) + chống đốt tiền mail & Cooldown tác giả."
   ],
   "files": [
     "onyx_bundle.enc",
