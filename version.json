@@ -1,14 +1,14 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.86",
+  "version": "1.2.87",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
+    "Sửa triệt để lỗi Photon EOF/0 gói khi chạy đa luồng Nuôi Acc Chat Char (nâng timeout 35s, nhận Server ACK, tự nối lại & cấp lại imToken free).",
+    "Hỗ trợ chế độ chat nhanh không cần đợi bot trả lời (send_text Server ACK ~1-2s/câu, 0 kon) & giãn nhịp luồng.",
     "Rút gọn toàn bộ popup thông báo & cập nhật (không tràn màn hình mất nút OK/Yes).",
-    "Giao diện mới chuẩn TTMTool (gọn, mượt, hết giãn dọc 1080p, tối ưu RAM & LDPlayer 2GB/10FPS).",
-    "Thêm chế độ Nuôi Acc Chat Char (0 kon, 0đ mail, chat thẳng với link Char điền vào).",
-    "Thêm Tra Cứu Job (Mã Mời / ID Char / Album PID) + chống đốt tiền mail & Cooldown tác giả."
+    "Giao diện TTMTool Dark Slate + Tra Cứu Job + chống đốt tiền mail & tối ưu LDPlayer 2GB/10FPS."
   ],
   "files": [
     "onyx_bundle.enc",
