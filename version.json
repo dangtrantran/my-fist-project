@@ -1,14 +1,14 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.89",
+  "version": "1.2.90",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Nâng cấp GmailVip.vn chuẩn TTMTool: khóa chống trùng CMSNT (hết lỗi xóa kho khi chạy đa luồng), hỗ trợ Google SSO (ID 1053), nút 🔑 Mua 100 OTP (3k) 1 chạm & tự dừng ngay khi Key OTP hết lượt.",
-    "Sửa luồng Cày Mã Mời: giữ nguyên IP Proxy phiên vừa reg/chat khi nhập mã & không cắt sớm acc ủ chín 21p.",
-    "Sửa triệt để lỗi Photon EOF/0 gói ở chế độ Nuôi Acc Chat Char (timeout 35s, Server ACK, chat nhanh 1.6s/câu).",
-    "Rút gọn toàn bộ popup thông báo & tối ưu giao diện TTMTool Dark Slate + Tra Cứu Job."
+    "Chặn cứng mua thêm mail 5đ GmailVip ngay ở tầng Provider khi Key đọc OTP api999 hết lượt/Insufficient balance (kiểm tra trước key freetest, không tốn dù 1 mail).",
+    "Sửa luồng Cày Mã Mời hết lượt quickReply: khi acc đã tiêu sạch giftCoin (ec=50001/50011/50012) thì chuyển thẳng sang nhập mã, không lặp 🛑 qua 6 bot vô ích.",
+    "Giữ nguyên acc sạch <10h trong Kho khi lệch nước Proxy hoặc mạng chập chờn (không vứt khỏi hàng đợi rồi đi mua mail mới) & lọc bỏ acc đã dính ec500_scar.",
+    "Kế thừa trọn bộ nâng cấp GmailVip.vn chuẩn TTMTool (nút 🔑 Mua 100 OTP, Google SSO ID 1053, khóa chống trùng CMSNT) & Photon Nuôi Acc 35s."
   ],
   "files": [
     "onyx_bundle.enc",
