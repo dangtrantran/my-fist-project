@@ -1,14 +1,13 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.90",
+  "version": "1.2.91",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Chặn cứng mua thêm mail 5đ GmailVip ngay ở tầng Provider khi Key đọc OTP api999 hết lượt/Insufficient balance (kiểm tra trước key freetest, không tốn dù 1 mail).",
-    "Sửa luồng Cày Mã Mời hết lượt quickReply: khi acc đã tiêu sạch giftCoin (ec=50001/50011/50012) thì chuyển thẳng sang nhập mã, không lặp 🛑 qua 6 bot vô ích.",
-    "Giữ nguyên acc sạch <10h trong Kho khi lệch nước Proxy hoặc mạng chập chờn (không vứt khỏi hàng đợi rồi đi mua mail mới) & lọc bỏ acc đã dính ec500_scar.",
-    "Kế thừa trọn bộ nâng cấp GmailVip.vn chuẩn TTMTool (nút 🔑 Mua 100 OTP, Google SSO ID 1053, khóa chống trùng CMSNT) & Photon Nuôi Acc 35s."
+    "Đồng bộ DeviceProfile & HData (sv=2.2.9) chuẩn APK 1.4.3 thật (stack_trace, WebView UA, installRoot, quyền SIM/Cell).",
+    "Sửa Google SSO chạy ngầm: giải mã cookie &quot; (GmailVip 4165), fallback proxy đổi token OAuth, gửi đủ startup telemetry.",
+    "Cập nhật rõ giao diện Kiểu Login (Email+OTP vs Google SSO Ngầm | 2FA/Cookie) và đếm chi tiết 2FA/Cookie trong danh sách."
   ],
   "files": [
     "onyx_bundle.enc",
