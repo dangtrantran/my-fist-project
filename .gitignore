@@ -1,6 +1,13 @@
-# Heavy binaries (>100MB GitHub limit - distribute via GitHub Releases)
+﻿# Heavy binaries (>100MB GitHub limit - distribute via GitHub Releases)
 *.exe
 core/android/bin/frida-server-17.25.2-android-x86_64
+
+# Protected raw Python source (distribute only encrypted onyx_bundle.enc + stub onyx_bot_chat_ui.py)
+local_miraimind_rpc.py
+onyx_album_pipeline.py
+onyx_ui_extensions.py
+build_encrypted_bundle.py
+dump_runner.py
 
 # Private user data & runtime state
 onyx_pool_vault.json
@@ -9,10 +16,15 @@ onyx_proxy_settings.json
 onyx_run_config.json
 onyx_pool_config.json
 onyx_job_history.json
+onyx_job_queue.json
+onyx_creator_cooldown.json
 onyx_last_seen_update.json
+accounts_status.json
+pool_check.json
 *.log
 *.bak
 *.tmp
+*.png
 __pycache__/
 *.pyc
 test_guest_chat.py

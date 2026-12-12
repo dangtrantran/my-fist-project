@@ -1,13 +1,13 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.2.91",
+  "version": "1.2.99",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
-    "Đồng bộ DeviceProfile & HData (sv=2.2.9) chuẩn APK 1.4.3 thật (stack_trace, WebView UA, installRoot, quyền SIM/Cell).",
-    "Sửa Google SSO chạy ngầm: giải mã cookie &quot; (GmailVip 4165), fallback proxy đổi token OAuth, gửi đủ startup telemetry.",
-    "Cập nhật rõ giao diện Kiểu Login (Email+OTP vs Google SSO Ngầm | 2FA/Cookie) và đếm chi tiết 2FA/Cookie trong danh sách."
+    "Tối ưu Google SSO chạy ngầm (~11s, 2FA TOTP + Cookie), tự lọc ID SP chuẩn theo từng chế độ (Google SSO vs Email + OTP) và khôi phục trọn vẹn luồng OTP.",
+    "Chuẩn hóa phân tầng Tier-1/Tier-2 (>= 100 kon), mở khóa không giới hạn số lượng Char/Album khác nhau trên cùng 1 tài khoản Google SSO tái sử dụng qua nhiều ngày (0đ tiền mail).",
+    "Dừng giả lập LDPlayer tức thì (< 1s) ngay khi đạt mục tiêu Kon, mở rộng tận dụng acc sạch trong Kho lên 23.5h và bảo toàn cờ mua hàng khi nhập mã mời bị xét duyệt."
   ],
   "files": [
     "onyx_bundle.enc",
