@@ -1,14 +1,14 @@
 {
   "name": "Cày Kon MiraiMind",
   "author": "Đăngđz",
-  "version": "1.3.9",
+  "version": "1.3.10",
   "repo": "https://github.com/dangtrantran/my-fist-project",
   "raw_base": "https://raw.githubusercontent.com/dangtrantran/my-fist-project/main",
   "changelog": [
+    "Sửa lỗi bật app bị tắt ngay trên máy khác khi chưa có file onyx_master.key.",
     "Sửa luồng Cày Mã Mời Google SSO: truyền đúng nguồn mail/tài khoản Vault & làm mới SESSIONID.",
     "Chuẩn hóa tách link bot dạng XC...zzzC<id> (Hùng Huỳnh / share link) khi bóc link & dò job.",
-    "Mặc định bật khóa tạm acc Email OTP và đồng bộ guard quickReply pha #0/#2 chống lặp.",
-    "Chặn rớt ngược IP tĩnh ở lá chắn Creator & tối ưu kiểm tra đánh thức + TTL ec=500."
+    "Mặc định bật khóa tạm acc Email OTP và đồng bộ guard quickReply pha #0/#2 chống lặp."
   ],
   "files": [
     "onyx_bundle.enc",
