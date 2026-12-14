@@ -8,9 +8,15 @@ onyx_album_pipeline.py
 onyx_ui_extensions.py
 build_encrypted_bundle.py
 dump_runner.py
+onyx_master.key
 
 # Private user data & runtime state
 onyx_pool_vault.json
+*.db
+*.db-wal
+*.db-shm
+vault_backups/
+onyx_active_job.json
 onyx_mail_settings.json
 onyx_proxy_settings.json
 onyx_run_config.json
@@ -18,9 +24,12 @@ onyx_pool_config.json
 onyx_job_history.json
 onyx_job_queue.json
 onyx_creator_cooldown.json
+onyx_creator_velocity.json
 onyx_last_seen_update.json
 accounts_status.json
 pool_check.json
+_archive_old/
+*.xapk
 *.log
 *.bak
 *.tmp
@@ -28,3 +37,4 @@ pool_check.json
 __pycache__/
 *.pyc
 test_guest_chat.py
+_diag_*.py

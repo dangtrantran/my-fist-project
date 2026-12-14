@@ -4,9 +4,37 @@
 // SDK (no app login, no account, no Xem QC UI, no r7.i seed), sets SSV userId to the
 // target account, shows + earns headlessly, returns response_id.
 var AD_UNIT = "ca-app-pub-5175493256284879/2725770729";
-var ID = { android_id:"", gaid:"", app_set_id:"" };
+var ID = { android_id:"", gaid:"", app_set_id:"", s_device_id:"", installation_id:"", photon_device_id:"", push_device_id:"", model:"", brand:"" };
 var SSV_UID = "";
 var UAGENT = "";   // raw device User-Agent; SSV customData carries it Base64(NO_WRAP), matching the genuine app
+
+function _detUuid(seed){
+  var s = "" + (seed || "onyx");
+  function h32(str, init){
+    var h = init >>> 0;
+    for(var i = 0; i < str.length; i++){
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return ("00000000" + (h >>> 0).toString(16)).slice(-8);
+  }
+  var p1 = h32(s + "|1", 2166136261);
+  var p2 = h32(s + "|2", 2654435761);
+  var p3 = h32(s + "|3", 1013904223);
+  var p4 = h32(s + "|4", 374761393);
+  var v4 = "4" + p2.slice(5, 8);
+  var yNib = ((parseInt(p3.charAt(0), 16) & 3) | 8).toString(16);
+  var clk = yNib + p3.slice(1, 4);
+  return (p1 + "-" + p2.slice(0, 4) + "-" + v4 + "-" + clk + "-" + p3.slice(4, 8) + p4).toLowerCase();
+}
+
+function _parseUaModelBrand(ua){
+  var out = { model:"", brand:"" };
+  if(!ua) return out;
+  var m = ("" + ua).match(/\(([^;()]+);\s*Android\s+[^;()]+;\s*[^;()]+;\s*([^;()]+);/);
+  if(m){ out.model = ("" + m[1]).trim(); out.brand = ("" + m[2]).trim().toUpperCase(); }
+  return out;
+}
 var pend = { seq:-1, phase:"idle", rid:"", adapter:"", earned:false, failed:0 };
 var MyListener = null;
 var zzcdnHooked = false;
@@ -50,6 +78,53 @@ function installIdentity(){
     });
     if(done||tries>200){ clearInterval(iv); }
   },100);
+  // Isolate UUIDPrefs (s_device_id), SConfig (INSTALLATION_ID), and residual logged-in UID in SharedPreferences + MAT2 SQLite
+  try{
+    var SPI=Java.use("android.app.SharedPreferencesImpl");
+    var oGS=SPI.getString.overload("java.lang.String","java.lang.String");
+    oGS.implementation=function(key, defVal){
+      var val=oGS.call(this, key, defVal);
+      if(key===null) return val;
+      var k=""+key;
+      if(ID.s_device_id && (k==="s_device_id" || (k==="uuid" && val && (""+val).length===36 && (""+val).indexOf("-")!==-1))){
+        return ID.s_device_id;
+      }
+      if(ID.installation_id && k==="INSTALLATION_ID"){
+        return ID.installation_id;
+      }
+      if(ID.photon_device_id && k==="p_device_id"){
+        var vStr = val ? (""+val) : "";
+        if(vStr.indexOf("-")!==-1 || vStr.length===36) return ID.photon_device_id;
+        return ID.push_device_id || ID.photon_device_id;
+      }
+      if(ID.android_id && (k==="android_id" || k==="androidId")){
+        return ID.android_id;
+      }
+      if(SSV_UID && (k==="uid" || k==="chat_user_id" || k==="userId" || k==="chatUserId")){
+        return SSV_UID;
+      }
+      if(SSV_UID && (k==="SESSIONID" || k==="session_id" || k==="sessionId" || k==="userInfo" || k==="user_info" || k==="testData" || k==="testData2")){
+        return defVal;
+      }
+      return val;
+    };
+  }catch(e){}
+  try{
+    var SQL=Java.use("android.database.sqlite.SQLiteDatabase");
+    var oIns=SQL.insertWithOnConflict.overload("java.lang.String","java.lang.String","android.content.ContentValues","int");
+    oIns.implementation=function(tbl, nullCol, cv, alg){
+      try{
+        if(tbl && (""+tbl)==="event" && cv!==null && cv.containsKey("s_device_id")){
+          if(ID.s_device_id) cv.put("s_device_id", ID.s_device_id);
+          if(ID.android_id) cv.put("device_id", ID.android_id);
+          if(SSV_UID) cv.put("user_id", SSV_UID);
+          if(ID.model) cv.put("device_model", ID.model);
+          if(ID.brand) cv.put("device_brand", ID.brand);
+        }
+      }catch(e1){}
+      return oIns.call(this, tbl, nullCol, cv, alg);
+    };
+  }catch(e){}
 }
 
 function installKeepAlive(){
@@ -293,7 +368,33 @@ setTimeout(function(){ Java.perform(function(){
   send({t:"READY"});
 });},400);
 
-recv("identity", function onId(m){ ID.android_id=m.android_id||""; ID.gaid=m.gaid||""; ID.app_set_id=m.app_set_id||""; SSV_UID=m.ssv_uid||""; UAGENT=m.uagent||""; if(m.ad_unit) AD_UNIT=m.ad_unit; send({t:"IDENTITY_SET", ssv_uid:SSV_UID, ua:UAGENT.length}); recv("identity",onId); });
+recv("identity", function onId(m){
+  ID.android_id=m.android_id||"";
+  ID.gaid=m.gaid||"";
+  ID.app_set_id=m.app_set_id||"";
+  SSV_UID=m.ssv_uid||"";
+  UAGENT=m.uagent||"";
+  var seedBase=ID.android_id||ID.gaid||SSV_UID||"onyx";
+  ID.s_device_id=m.s_device_id||_detUuid(seedBase+"|mat2");
+  ID.installation_id=m.installation_id||_detUuid(seedBase+"|sconfig");
+  ID.photon_device_id=m.photon_device_id||_detUuid(seedBase+"|photon");
+  ID.push_device_id=m.push_device_id||((ID.android_id||"0123456789abcdef")+_detUuid(seedBase+"|push").replace(/-/g,"")).slice(0,40);
+  var mb=_parseUaModelBrand(UAGENT);
+  ID.model=m.model||mb.model||"";
+  ID.brand=m.brand||mb.brand||"";
+  if(ID.model || ID.brand){
+    Java.perform(function(){
+      try{
+        var B=Java.use("android.os.Build");
+        if(ID.model){ B.MODEL.value=ID.model; B.DEVICE.value=ID.model; B.PRODUCT.value=ID.model; }
+        if(ID.brand){ B.BRAND.value=ID.brand; B.MANUFACTURER.value=ID.brand; }
+      }catch(e){}
+    });
+  }
+  if(m.ad_unit) AD_UNIT=m.ad_unit;
+  send({t:"IDENTITY_SET", ssv_uid:SSV_UID, s_device_id:ID.s_device_id, ua:UAGENT.length});
+  recv("identity",onId);
+});
 
 // Earn strategy by network: AdMob-direct AND Facebook rewarded both complete + earn headless once
 // SHOWN (installKeepAlive/installCodecSafety carry the video to the end), so both are shown. A

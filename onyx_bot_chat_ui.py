@@ -1,9 +1,22 @@
-import base64, marshal, sys, types, zlib
+import base64, marshal, os, sys, types, zlib
 from pathlib import Path
 from Crypto.Cipher import AES
 
 _B = Path(__file__).resolve().parent
-_K = base64.b64decode('/br9ZJDYZUnDsmBJoqrSSJn1mxc+dXlAhK+gQjaAkEA=')
+
+
+def _resolve_key() -> bytes:
+    env_k = os.environ.get("ONYX_MASTER_KEY", "").strip()
+    if env_k:
+        return base64.b64decode(env_k)
+    for cand in (_B / "onyx_master.key", _B.parent / "onyx_master.key"):
+        if cand.is_file():
+            return base64.b64decode(cand.read_text(encoding="utf-8").strip())
+    raise RuntimeError("Thieu file onyx_master.key (hoac bien moi truong ONYX_MASTER_KEY)")
+
+
+_K = _resolve_key()
+
 
 def _load():
     raw = (_B / "onyx_bundle.enc").read_bytes()
@@ -27,6 +40,7 @@ def _load():
         exec(marshal.loads(mods["onyx_ui_extensions"]), ext_m.__dict__)
         if hasattr(ext_m, "install_ui_extensions"):
             ext_m.install_ui_extensions(ui_ns)
+
 
 _load()
 
